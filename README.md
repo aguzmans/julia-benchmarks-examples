@@ -80,6 +80,28 @@ relative to that version's slow variant.
 Do not read the version column as a general "1.13 is slower/faster" claim. This
 is one microbenchmark on one machine; the ratios are the useful part.
 
+
+## Run with Docker
+
+The repository includes a Dockerfile so the benchmark can be run without a
+local Julia install. It uses Julia 1.10 (the LTS line) by default.
+
+```bash
+docker build -t julia-benchmarks-examples .
+mkdir -p docker-results
+docker run --rm -v "$PWD/docker-results:/work/results" julia-benchmarks-examples
+```
+
+The container writes `results.csv` and a `machine-*.txt` file into
+`docker-results/`. To use another Julia line, pass a build argument:
+
+```bash
+docker build --build-arg JULIA_VERSION=1.11 -t julia-benchmarks-examples .
+```
+
+The default is 4 threads, matching the published comparisons. Override it with
+`-e JULIA_NUM_THREADS=<n>` and record the value with the results.
+
 ## Reproduce
 
 Requires Julia 1.10 or newer.
